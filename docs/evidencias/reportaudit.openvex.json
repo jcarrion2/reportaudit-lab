@@ -1,0 +1,22 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/jcarrion2/reportaudit-lab/vex/2026-001",
+  "author": "Javier Carrion Garcia",
+  "timestamp": "2026-11-30T10:28:03.001877+00:00",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-34069"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/werkzeug@3.0.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "En app/servicio.py, linea 64, Flask se ejecuta con debug=False. El depurador interactivo vulnerable no esta activo en este modo de ejecucion local. Se recomienda actualizar Werkzeug igualmente."
+    }
+  ]
+}
