@@ -12,7 +12,7 @@ corregir. No uses este código como ejemplo de cómo hacer las cosas.
 """
 
 import hashlib
-import re
+import string
 import subprocess
 import os
 import sqlite3
@@ -46,7 +46,14 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
 
 def convertir_a_pdf(nombre_archivo):
     """Valida el nombre y ejecuta la conversion sin shell."""
-    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.html", nombre_archivo):
+    permitidos = string.ascii_letters + string.digits
+    if (
+        not nombre_archivo
+        or len(nombre_archivo) > 255
+        or not nombre_archivo.endswith(".html")
+        or nombre_archivo[0] not in permitidos + "_"
+        or any(c not in permitidos + "_.-" for c in nombre_archivo)
+    ):
         raise ValueError("Nombre de archivo no válido")
     salida = nombre_archivo + ".pdf"
     try:
