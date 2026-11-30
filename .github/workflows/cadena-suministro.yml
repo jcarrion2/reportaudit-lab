@@ -23,6 +23,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Ejecutar pruebas y generar cobertura
+        run: |
+          python3 -m venv "$RUNNER_TEMP/test-venv"
+          source "$RUNNER_TEMP/test-venv/bin/activate"
+          python -m pip install -r requirements.txt coverage==7.10.7
+          python -m coverage run -m unittest discover -s tests
+          python -m coverage xml -o coverage.xml
+
       - name: Analizar con SonarQube Cloud
         uses: SonarSource/sonarqube-scan-action@v7
         env:
